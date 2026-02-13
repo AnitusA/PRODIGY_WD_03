@@ -1,0 +1,154 @@
+:root {
+  --bg-main: #f5f2e8;
+  --bg-accent: #f7c66f;
+  --ink: #182028;
+  --x-color: #b3252a;
+  --o-color: #0e5a7a;
+  --panel: #fffdf8;
+  --line: #182028;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 0% 0%, #fff4d6 0 18%, transparent 19%),
+    radial-gradient(circle at 95% 80%, #f2b66f 0 22%, transparent 23%),
+    linear-gradient(135deg, var(--bg-main), #f4ddbb);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.app {
+  width: min(32rem, 100%);
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 6px 6px 0 #182028;
+  padding: 1.25rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-family: "Archivo Black", sans-serif;
+  letter-spacing: 0.02em;
+  font-size: clamp(1.9rem, 5vw, 2.4rem);
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+}
+
+.controls {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+label {
+  font-weight: 700;
+}
+
+select,
+button {
+  font: inherit;
+  border: 2px solid var(--line);
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.7rem;
+  background: #fff;
+}
+
+#restart {
+  background: var(--bg-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#restart:active {
+  transform: translateY(1px);
+}
+
+.status-area {
+  margin-top: 1rem;
+  border-left: 5px solid var(--line);
+  padding-left: 0.7rem;
+  min-height: 2rem;
+}
+
+#status {
+  margin: 0;
+  font-weight: 700;
+}
+
+.winner-tag {
+  margin: 0.45rem 0 0;
+  display: inline-block;
+  padding: 0.25rem 0.55rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  font-weight: 700;
+  background: #fff;
+}
+
+.winner-tag.x {
+  color: var(--x-color);
+}
+
+.winner-tag.o {
+  color: var(--o-color);
+}
+
+.board {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(2rem, 10vw, 2.8rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.cell:hover {
+  transform: translateY(-2px);
+}
+
+.cell:disabled {
+  cursor: default;
+  background: #faf7ef;
+}
+
+.cell.x {
+  color: var(--x-color);
+}
+
+.cell.o {
+  color: var(--o-color);
+}
+
+@media (max-width: 420px) {
+  .controls {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+
+  #restart {
+    grid-column: 1 / -1;
+  }
+}
